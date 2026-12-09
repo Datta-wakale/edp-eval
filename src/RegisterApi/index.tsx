@@ -11,7 +11,7 @@ export const RegisterUser = async(user : any)=> {
             },
             body: JSON.stringify(user)
         })
-        if (!response.ok) {
+        if(!response.ok) {
             throw new Error(`Server error: ${response.status}`);
         }
         const data = await response.json();

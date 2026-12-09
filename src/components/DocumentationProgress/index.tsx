@@ -12,7 +12,7 @@ type DocumentationProgressProps = {
 export default function DocumentationProgress({topics} : DocumentationProgressProps){
 
     const [completedTopics, setCompletedTopics] = useState<String[]>([]);
-
+    
     useEffect(()=> {
         const saved = localStorage.getItem("documentation-progress");
         if(saved){
