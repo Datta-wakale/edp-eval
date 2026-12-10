@@ -49,17 +49,18 @@ const config: Config = {
             typeof configWithDevServer.devServer === 'object'
               ? configWithDevServer.devServer
               : {};
-          configWithDevServer.devServer = {
-            ...currentDevServer,
-            proxy: [
-              ...(currentDevServer.proxy ?? []),
-              {
-                context: ['/api'],
-                target: 'http://127.0.0.1:3001',
-              },
-            ],
+          return {
+            devServer: {
+              ...currentDevServer,
+              proxy: [
+                ...(currentDevServer.proxy ?? []),
+                {
+                  context: ['/api'],
+                  target: 'http://127.0.0.1:3001',
+                },
+              ],
+            },
           };
-          return configWithDevServer;
         },
       };
     },

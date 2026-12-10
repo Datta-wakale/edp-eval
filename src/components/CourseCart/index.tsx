@@ -38,7 +38,7 @@ function calculateSubtotal(cart: CartItem[]): number {
 }
 
 function calculateTaxAmt(amountAfterDiscount: number) {
-    return amountAfterDiscount * 0.18;
+   return amountAfterDiscount * 0.18;
 }
 
 export default function CourseCart() {
@@ -68,6 +68,8 @@ export default function CourseCart() {
             )
         );
     };
+
+
     const updateQuantity2 = (courseId: string, change: number) => {
         setCart((previousCart) => 
             previousCart.map((item)=> 
@@ -79,6 +81,7 @@ export default function CourseCart() {
         )
 
     }
+
     const removeFromCart = (courseId: string) => {
         setCart((previousCart) => 
             previousCart.filter((item) => item.course.id !== courseId)
@@ -91,17 +94,21 @@ export default function CourseCart() {
         return allIdsInCart.includes(courseId);
         
     };
-    const checkItemIsAvailable2 = (courseId: string): boolean => {
-        const allIdsInCart = cart.flatMap
+    const checkIdIsAvailable = (courseId: string) => {
+        const allIdsInCart = cart.flatMap((item) => item.course.id);
+        return allIdsInCart.includes(courseId);
     }
+
+   
     const subtotal = calculateSubtotal(cart);
     const discount = calculateDiscount(subtotal, coupon);
     const discountedSubtotal = subtotal - discount;
     const tax = calculateTaxAmt(discountedSubtotal);
     const finalTotal = discountedSubtotal + tax;
-
     console.log("subtotal ::", subtotal, "discount ::", discount, "discountedSubTotal ::", discountedSubtotal, "tax ::", tax, "finalTotal ::", finalTotal);
-
+    
+    // check the discount discount logic calculated
+    
     return (
         <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
             <h2>Courses</h2>
