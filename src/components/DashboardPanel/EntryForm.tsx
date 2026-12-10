@@ -80,6 +80,7 @@ export default function EntryForm({
     titleRef.current?.focus();
   }
 
+  
   return (
     <section className={styles.formCard} aria-labelledby={`${formId}-heading`}>
       <div className={styles.sectionHeading}>
