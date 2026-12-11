@@ -29,6 +29,7 @@ function calculateDiscount(subTotal: number, coupon: CouponCode): number {
     return 0;
 }
 
+
 function calculateSubtotal(cart: CartItem[]): number {
     const subTotal = cart.reduce((total, item) => 
         total + item.course.price * item.quantity, 0
@@ -37,7 +38,7 @@ function calculateSubtotal(cart: CartItem[]): number {
 }
 
 function calculateTaxAmt(amountAfterDiscount: number) {
-    return amountAfterDiscount * 0.18;
+   return amountAfterDiscount * 0.18;
 }
 
 export default function CourseCart() {
@@ -68,26 +69,46 @@ export default function CourseCart() {
         );
     };
 
+
+    const updateQuantity2 = (courseId: string, change: number) => {
+        setCart((previousCart) => 
+            previousCart.map((item)=> 
+                item.course.id === courseId ? {
+                    ...item,
+                    quantity: Math.max(1, item.quantity + change)
+                } : item
+            )
+        )
+
+    }
+
     const removeFromCart = (courseId: string) => {
         setCart((previousCart) => 
             previousCart.filter((item) => item.course.id !== courseId)
         );
     };
-
+    
     // Verifies if item is available using flatMap to gather active IDs
     const checkItemIsAvailable = (courseId: string): boolean => {
         const allIdsInCart = cart.flatMap((item) => item.course.id);
         return allIdsInCart.includes(courseId);
+        
     };
+    const checkIdIsAvailable = (courseId: string) => {
+        const allIdsInCart = cart.flatMap((item) => item.course.id);
+        return allIdsInCart.includes(courseId);
+    }
 
+   
     const subtotal = calculateSubtotal(cart);
     const discount = calculateDiscount(subtotal, coupon);
     const discountedSubtotal = subtotal - discount;
     const tax = calculateTaxAmt(discountedSubtotal);
     const finalTotal = discountedSubtotal + tax;
-
     console.log("subtotal ::", subtotal, "discount ::", discount, "discountedSubTotal ::", discountedSubtotal, "tax ::", tax, "finalTotal ::", finalTotal);
-
+    
+    // check the discount discount logic calculated
+    
     return (
         <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
             <h2>Courses</h2>
@@ -134,6 +155,7 @@ export default function CourseCart() {
                 <select onChange={(event) => setCoupon(event.target.value as CouponCode)}>
                     <option value="">No Coupon</option>
                     <option value="SAVE20%">Save 20% of your actual money</option>
+                    <option value="SAVE30%">Only for the old members</option>
                 </select>
             </div>
             <hr />
