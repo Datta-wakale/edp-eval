@@ -362,7 +362,7 @@ function DashboardPanel({
   function setTheme() {
     colorMode.setColorMode(colorMode.colorMode === 'dark' ? 'light' : 'dark');
   }
-
+ 
   function handleViewChange(view: ViewId) {
     setActiveView(view);
     setDrawerOpen(false);

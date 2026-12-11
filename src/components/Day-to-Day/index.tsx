@@ -5,7 +5,7 @@ export default function SwapImageText() {
 
   const handleToggle = () => {
     setIsSwapped((prev) => !prev);
-  };
+  }
 
   return (
     <div style={{ maxWidth: '700px', margin: '20px auto' }}>
@@ -34,8 +34,8 @@ export default function SwapImageText() {
 
       {/* Button placed below the image + text row */}
       <div style={{ marginTop: '16px' }}>
-        <button type="button" onClick={handleToggle}>
-          Flip Position
+        <button onClick={handleToggle} style={{ padding: '10px 20px', fontSize: '16px' }}>
+          {isSwapped ? 'Move Text to Right' : 'Move Text to Left'}
         </button>
       </div>
     </div>
