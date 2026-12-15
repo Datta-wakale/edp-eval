@@ -29,7 +29,7 @@ function getApiUrl(path: string) {
     return `/api${path}`;
 }
 
-function isAuthenticatedUser(value: unknown): value is AuthenticatedUser {
+function isAuthenticatedUser(value: any): value is AuthenticatedUser {
     if (!value || typeof value !== "object") {
         return false;
     }
@@ -48,7 +48,7 @@ function validateName(value: string, label: string) {
     const name = value.trim();
     return namePattern.test(name) ? "" : `Enter a valid ${label} (letters, spaces, apostrophes, or hyphens).`;
 }
-
+ 
 function validateEmail(value: string) {
     const email = value.trim();
     return email.length <= 254 && emailPattern.test(email)
@@ -77,7 +77,10 @@ function getErrorMessage(body: unknown, fallback: string) {
 
     return fallback;
 }
-
+function checkEmail(mail : any){
+    const result = validateEmail(mail);
+    return result;
+}
 export default function Login() {
     const [step, setStep] = useState<1 | 2>(1);
     const [values, setValues] = useState<LoginValues>(initialValues);
@@ -133,7 +136,6 @@ export default function Login() {
         setErrors((current) => ({ ...current, [field]: "" }));
         setApiError("");
     }
-
     function validateIdentity(): FieldErrors {
         return {
             firstName: validateName(values.firstName, "first name"),

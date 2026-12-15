@@ -1,6 +1,6 @@
 import {useState} from 'react'
 
-type ProblemReportsProps ={
+type ProblemReportsProps = {
     title: string;
 }
 
@@ -20,7 +20,7 @@ export default function ProblemReport({title="Something went wrong on this page,
             problemType : event.target.value
         })
     }
-
+ 
     const submitReport = (event : React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         if(!formdata.problemType.trim() || !formdata.description.trim()){
