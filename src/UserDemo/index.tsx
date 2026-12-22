@@ -93,7 +93,6 @@ export default function Login() {
 
     useEffect(() => {
         let isMounted = true;
-
         async function checkSession() {
             try {
                 const response = await fetch(getApiUrl("/session"), {

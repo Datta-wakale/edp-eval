@@ -92,7 +92,7 @@ export default function EntryTable({
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
           </svg>
-          Export CSV
+         Export CSV
         </button>
       </div>
       <div className={styles.tableToolbar}>

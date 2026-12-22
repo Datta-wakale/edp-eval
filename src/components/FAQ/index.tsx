@@ -14,7 +14,7 @@ export default function FAQ({ question, answer } : FAQProps){
             <button onClick={()=> setOpen(!open)}>
                 {open? "--" : "+"} {question}
             </button>
-           {open && <p>{answer}</p>}
+        { open && (answer)}
         </div>
     )
 }
