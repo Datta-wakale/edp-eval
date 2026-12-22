@@ -12,7 +12,6 @@ type DocumentationProgressProps = {
 export default function DocumentationProgress({topics} : DocumentationProgressProps){
 
     const [completedTopics, setCompletedTopics] = useState<String[]>([]);
-
     useEffect(()=> {
         const saved = localStorage.getItem("documentation-progress");
         if(saved){
@@ -31,10 +30,11 @@ export default function DocumentationProgress({topics} : DocumentationProgressPr
         setCompletedTopics(updated);
         localStorage.setItem("documentation-progress", JSON.stringify(updated));
     }
-
     const progress = topics.length === 0 ? 0 :
                 Math.round((completedTopics.length/topics.length) * 100);
-                console.log("progress ::37",progress);
+
+    const result = progress > 5 ? "Good" : "Needs Improvement";
+    console.log("Result :: 37",result);
     return(
         <div>
             <h3>Documentation Progress</h3>

@@ -1,0 +1,11 @@
+
+.wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+.wrapper.reverse {
+    flex-direction: row-reverse;
+}

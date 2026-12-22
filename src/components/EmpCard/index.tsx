@@ -14,9 +14,8 @@ type EmpProps = {
 export default function EmpCard({employees}:EmpProps){
     return(
 
-          <div>
+     <div>
         <h3>Emp Card</h3>
-       
             {
                 employees.map((emp)=> {
                     return(
